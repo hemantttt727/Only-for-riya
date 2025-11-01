@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Riya 💖</title>
+<style>
+  body {
+    background: #000;
+    color: #ff66cc;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 2em;
+    margin-top: 20%;
+    text-shadow: 0 0 20px #ff33cc;
+    animation: glow 1.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc; }
+    to { text-shadow: 0 0 20px #ff99ff, 0 0 40px #ff33cc; }
+  }
+
+  .btn {
+    background: none;
+    border: 2px solid #ff66cc;
+    color: #ff66cc;
+    padding: 10px 25px;
+    font-size: 18px;
+    border-radius: 30px;
+    margin: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background: #ff66cc;
+    color: #000;
+  }
+
+  #emoji, #message, #shayari {
+    display: none;
+    margin-top: 30px;
+    font-size: 20px;
+  }
+
+  .hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff66cc;
+    transform: rotate(45deg);
+    animation: fall 3s linear infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff66cc;
+    border-radius: 50%;
+  }
+
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: 10px; top: 0; }
+
+  @keyframes fall {
+    from { transform: translateY(-10%) rotate(45deg); opacity: 1; }
+    to { transform: translateY(110vh) rotate(45deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <h1 id="title">Hey Riya 💖</h1>
+  <p id="question">Will you be mine?</p>
+  <button class="btn" onclick="yes()">Yes 💞</button>
+  <button class="btn" onclick="no()">No 💔</button>
+
+  <div id="emoji">😢</div>
+  <div id="shayari">"Kabhi socha na tha itna pyaar kar baithenge,<br> ek dost se itna izhaar kar baithenge."</div>
+  <div id="message">Yay! Love you Riya 💖</div>
+  <div class="hearts" id="hearts"></div>
+
+<script>
+function yes() {
+  document.getElementById("title").style.display = "none";
+  document.getElementById("question").style.display = "none";
+  document.querySelectorAll(".btn").forEach(btn => btn.style.display = "none");
+  document.getElementById("message").style.display = "block";
+  startHearts();
+}
+
+function no() {
+  document.getElementById("emoji").style.display = "block";
+  document.getElementById("shayari").style.display = "block";
+  setTimeout(() => {
+    document.getElementById("emoji").style.display = "none";
+    document.getElementById("shayari").style.display = "none";
+  }, 2500);
+}
+
+function startHearts() {
+  const hearts = document.getElementById("hearts");
+  hearts.style.display = "block";
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+    hearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 150);
+}
+</script>
+</body>
+</html>
